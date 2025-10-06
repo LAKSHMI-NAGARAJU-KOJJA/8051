@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\DC_motor_l2983d.obj" 
+TO ".\Objects\dc_motor_l2983d" 
+PRINT(".\Listings\dc_motor_l2983d.m51")

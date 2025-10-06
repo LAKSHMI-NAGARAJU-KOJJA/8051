@@ -1,0 +1,36 @@
+C51 COMPILER V9.60.7.0   MODE3                                                             07/27/2025 16:59:37 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MODE3
+OBJECT MODULE PLACED IN .\Objects\mode3.obj
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE mode3.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND
+                    - PRINT(.\Listings\mode3.lst) TABS(2) OBJECT(.\Objects\mode3.obj)
+
+line level    source
+
+   1          /*
+   2          #include <reg51.h>
+   3          void main(){
+   4            TMOD=0x03; //0000 0011
+   5            TH0=0;
+   6            TL0=0;
+   7            TR1=1;
+   8            while(TF0==0);
+   9            TR1=0;
+  10            TF1=0;
+  11          }
+  12          */
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

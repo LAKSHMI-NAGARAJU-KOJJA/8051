@@ -1,0 +1,36 @@
+C51 COMPILER V9.60.7.0   MODE2                                                             07/27/2025 16:59:37 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MODE2
+OBJECT MODULE PLACED IN .\Objects\mode2.obj
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE mode2.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND
+                    - PRINT(.\Listings\mode2.lst) TABS(2) OBJECT(.\Objects\mode2.obj)
+
+line level    source
+
+   1          /*
+   2          #include <reg51.h>
+   3          void main(){
+   4            TMOD=0x02; //0000 0010
+   5            TH0=0xEE;
+   6            TL0=0x00;
+   7            TR0=1;
+   8            while(TF0==0);
+   9            TR0=0;
+  10            TF0=0;
+  11          }
+  12          */
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

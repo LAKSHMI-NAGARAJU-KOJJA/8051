@@ -1,0 +1,85 @@
+C51 COMPILER V9.60.7.0   MAIN_LCD_8051                                                     08/06/2025 15:29:27 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN_LCD_8051
+OBJECT MODULE PLACED IN .\Objects\main_lcd_8051.obj
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE main_lcd_8051.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJE
+                    -CTEXTEND PRINT(.\Listings\main_lcd_8051.lst) TABS(2) OBJECT(.\Objects\main_lcd_8051.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          #include <stdio.h>
+   3          void delay(unsigned int x);
+   4          void lcd_cmd(unsigned char a);
+   5          void lcd_data(unsigned char b);
+   6          void lcd_init(void);
+   7          void lcd_str(unsigned char *str);
+   8          sbit rs=P2^0;
+   9          sbit en=P2^1;
+  10          sfr ldata=0xB0;
+  11          void main(){
+  12   1        unsigned char num[10];
+  13   1        unsigned int count;
+  14   1        for(count=0;count<=1000;count++)
+  15   1        {
+  16   2          sprintf(num,"%u",count);
+  17   2          lcd_init();
+  18   2          lcd_str(num);
+  19   2          delay(0);
+  20   2        }
+  21   1        while(1);
+  22   1      }
+  23          void delay(unsigned int x){
+  24   1      unsigned int aa,bb;
+  25   1        for(aa=0;aa<=x;aa++){
+  26   2        for(bb=0;bb<=1275;bb++);
+  27   2        }
+  28   1      }
+  29          void lcd_init()
+  30          {
+  31   1        lcd_cmd(0x38);
+  32   1        lcd_cmd(0x0c);
+  33   1        lcd_cmd(0x01);
+  34   1        lcd_cmd(0x80);
+  35   1      }
+  36          void lcd_cmd(unsigned char a)
+  37          {
+  38   1        rs=0;
+  39   1        ldata=a;
+  40   1        en=1;
+  41   1        delay(5);
+  42   1        en=0;
+  43   1        delay(5);
+  44   1      }
+  45          void lcd_data(unsigned char a)
+  46          {
+  47   1        rs=1;
+  48   1        ldata=a;
+  49   1        en=1;
+  50   1        delay(5);
+  51   1        en=0;
+  52   1        delay(5);
+  53   1      }
+  54          void lcd_str(unsigned char *str)
+C51 COMPILER V9.60.7.0   MAIN_LCD_8051                                                     08/06/2025 15:29:27 PAGE 2   
+
+  55          {
+  56   1        while(*str){
+  57   2          lcd_data(*str++);
+  58   2        }
+  59   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    183    ----
+   CONSTANT SIZE    =      3    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      15
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\seven_seg_main.obj" 
+TO ".\Objects\Seven_seg" 
+PRINT(".\Listings\Seven_seg.m51")

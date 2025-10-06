@@ -1,0 +1,3 @@
+".\Objects\aj_trail.obj" 
+TO ".\Objects\aj_trail" 
+PRINT(".\Listings\aj_trail.m51")

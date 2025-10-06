@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\main_lcd_8051.obj" 
+TO ".\Objects\lcd_8051" 
+PRINT(".\Listings\lcd_8051.m51")

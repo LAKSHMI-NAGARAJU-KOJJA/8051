@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\multichannel_main.obj" 
+TO ".\Objects\multichannel_seven_seg" 
+PRINT(".\Listings\multichannel_seven_seg.m51")

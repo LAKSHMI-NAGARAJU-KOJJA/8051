@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\keypad_8051.obj" 
+TO ".\Objects\keypad_8051" 
+PRINT(".\Listings\keypad_8051.m51")

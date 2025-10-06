@@ -1,0 +1,112 @@
+C51 COMPILER V9.60.7.0   MAIN_SERIALCOMMUNICATION_WITH_VIRTUALTERM                         09/04/2025 15:10:31 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN_SERIALCOMMUNICATION_WITH_VIRTUALTERM
+OBJECT MODULE PLACED IN .\Objects\main_serialcommunication_with_virtualTerminal.obj
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE main_serialcommunication_with_virtualTerminal.c OPT
+                    -IMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main_serialcommunication_with_virtualTerminal.lst) TABS(2) OBJ
+                    -ECT(.\Objects\main_serialcommunication_with_virtualTerminal.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          void delay(unsigned int x);
+   3          void lcd_cmd(unsigned char a);
+   4          void lcd_data(unsigned char b);
+   5          void lcd_init(void);
+   6          void lcd_str(unsigned char *str);
+   7          sbit rs=P2^0;
+   8          sbit en=P2^1;
+   9          sfr ldata=0x90;
+  10          sbit controlpin = P2^5;
+  11          sbit led = P2^6;
+  12          unsigned char status1[6]={'L','E','D',' ','O','N'};
+  13          unsigned char status2[7]={'L','E','D',' ','O','F','F'};
+  14          void main(){
+  15   1        unsigned int index;
+  16   1        lcd_init();
+  17   1        lcd_cmd(0x01);
+  18   1        TMOD=0x20;
+  19   1        TH1=0xFD;
+  20   1        SCON=0x50;
+  21   1        TR1=1;
+  22   1        while(1){
+  23   2          lcd_cmd(0x01);
+  24   2          if(controlpin==0){
+  25   3            led=1;
+  26   3            lcd_str("LED ON");
+  27   3            for(index=0;index<6;index++){
+  28   4            SBUF=status1[index];
+  29   4            while(TI==0);
+  30   4            TI=0;
+  31   4          }
+  32   3          }
+  33   2          else if(controlpin==1){
+  34   3            led=0;
+  35   3            lcd_str("LED OFF");
+  36   3            for(index=0;index<7;index++){
+  37   4            SBUF=status2[index];
+  38   4            while(TI==0);
+  39   4            TI=0;
+  40   4          }
+  41   3          }
+  42   2          delay(2);
+  43   2          }
+  44   1        
+  45   1      }
+  46          void delay(unsigned int x){
+  47   1        unsigned int count;
+  48   1        for(count=0;count<x;count++){
+  49   2        TMOD|=0x01;
+  50   2        TH0=0xFC;
+  51   2        TL0=0x66;
+  52   2        TR0=1;
+  53   2        while(TF0==0);
+C51 COMPILER V9.60.7.0   MAIN_SERIALCOMMUNICATION_WITH_VIRTUALTERM                         09/04/2025 15:10:31 PAGE 2   
+
+  54   2        TR0=0;
+  55   2        TF0=0;
+  56   2        }
+  57   1      }
+  58          
+  59          void lcd_cmd(unsigned char a){
+  60   1        rs=0;
+  61   1        ldata=a;
+  62   1        en=1;
+  63   1        delay(2);
+  64   1        en=0;
+  65   1        delay(2);
+  66   1      }
+  67          void lcd_data(unsigned char b){
+  68   1        rs=1;
+  69   1        ldata=b;
+  70   1        en=1;
+  71   1        delay(2);
+  72   1        en=0;
+  73   1        delay(2);
+  74   1      }
+  75          void lcd_init(){
+  76   1        lcd_cmd(0x38);
+  77   1        lcd_cmd(0x0c);
+  78   1        lcd_cmd(0x01);
+  79   1        lcd_cmd(0x80);
+  80   1      }
+  81          void lcd_str(unsigned char *str){
+  82   1        while(*str){
+  83   2          lcd_data(*str++);
+  84   2        }
+  85   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    244    ----
+   CONSTANT SIZE    =     15    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     13       5
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

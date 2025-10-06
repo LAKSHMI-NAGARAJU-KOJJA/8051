@@ -1,0 +1,41 @@
+C51 COMPILER V9.60.7.0   BIT_WISE_LED_CONTROL                                              06/24/2025 01:26:39 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE BIT_WISE_LED_CONTROL
+OBJECT MODULE PLACED IN bit_wise_led_control.OBJ
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE bit_wise_led_control.c OPTIMIZE(8,SPEED) DEBUG OBJE
+                    -CTEXTEND PRINT(.\Listings\bit_wise_led_control.lst) TABS(2)
+
+line level    source
+
+   1          /*#include <reg51.h>
+   2          
+   3          sbit p1_d0 = P1^0;
+   4          
+   5          void delay(void){
+   6            volatile long count;
+   7            for(count=0;count<30000;count++);
+   8          }
+   9          
+  10          void main(void){
+  11            while(1){
+  12            p1_d0=0;
+  13            delay();
+  14            p1_d0=1;
+  15            delay();
+  16            }
+  17          }*/
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

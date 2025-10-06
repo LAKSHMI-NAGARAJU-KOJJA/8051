@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\c_led_project.obj" 
+TO ".\Objects\led_project" 
+PRINT(".\Listings\led_project.m51")

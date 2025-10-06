@@ -1,0 +1,6 @@
+"STARTUP.obj",
+"c_led_project.obj",
+"bit_wise_led_control.obj",
+"pull_up_resistors.obj" 
+TO "led_project" 
+PRINT(".\Listings\led_project.m51")

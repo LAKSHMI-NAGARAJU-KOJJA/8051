@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\main.obj" 
+TO ".\Objects\switch based projects" 
+PRINT(".\Listings\switch based projects.m51")

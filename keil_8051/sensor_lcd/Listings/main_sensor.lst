@@ -1,0 +1,107 @@
+C51 COMPILER V9.60.7.0   MAIN_SENSOR                                                       07/17/2025 12:53:45 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN_SENSOR
+OBJECT MODULE PLACED IN .\Objects\main_sensor.obj
+COMPILER INVOKED BY: C:\Users\K.L NagaRaju\Downloads\C51\BIN\C51.EXE main_sensor.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECT
+                    -EXTEND PRINT(.\Listings\main_sensor.lst) TABS(2) OBJECT(.\Objects\main_sensor.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          void delay(unsigned int x);
+   3          void lcd_cmd(unsigned int a);
+   4          void lcd_data(unsigned int b);
+   5          void lcd_init(void);
+   6          void lcd_str(unsigned char *str);
+   7          void sensorreading(void);
+   8          void sensordataconv(unsigned char s);
+   9          sbit rs=P2^0;
+  10          sbit en=P2^1;
+  11          sfr ldata=0xB0;
+  12          sbit rd=P2^2;
+  13          sbit wr=P2^3;
+  14          sbit intr=P2^4;
+  15          sfr adc=0x90;
+  16          void main(){
+  17   1        lcd_init();
+  18   1        lcd_str("Temp Valu");
+  19   1        while(1){
+  20   2          sensorreading();
+  21   2          delay(0);
+  22   2        }
+  23   1      }
+  24          
+  25          void sensorreading(){
+  26   1        unsigned char value;
+  27   1          wr=0;
+  28   1          delay(20);
+  29   1          wr=1;
+  30   1          while(intr==1);
+  31   1          rd=0;
+  32   1          delay(20);
+  33   1          value=adc;
+  34   1          rd=1;
+  35   1          sensordataconv(value);
+  36   1      }
+  37          void sensordataconv(unsigned char s){
+  38   1        unsigned char c,d1,d2,d3;
+  39   1        lcd_cmd(0xC9);
+  40   1        c=s*2;
+  41   1        d1=c%10;
+  42   1        d2=(c/10)%10;
+  43   1        d3=(c/100)%10;
+  44   1        lcd_data(d3+0x30);
+  45   1        lcd_data(d2+0x30);
+  46   1        lcd_data(d1+0x30);
+  47   1      }
+  48          
+  49          void lcd_init(){
+  50   1        lcd_cmd(0x38);
+  51   1        lcd_cmd(0x0c);
+  52   1        lcd_cmd(0x01);
+  53   1        lcd_cmd(0x80);
+  54   1      }
+C51 COMPILER V9.60.7.0   MAIN_SENSOR                                                       07/17/2025 12:53:45 PAGE 2   
+
+  55          void delay(unsigned int x){
+  56   1        unsigned int aa,bb;
+  57   1        for(aa=0;aa<=x;aa++){
+  58   2          for(bb=0;bb<=1275;bb++);
+  59   2        }
+  60   1      }
+  61          void lcd_cmd(unsigned int a){
+  62   1        rs=0;
+  63   1        ldata=a;
+  64   1        en=1;
+  65   1        delay(5);
+  66   1        en=0;
+  67   1        delay(5);
+  68   1      }
+  69          void lcd_data(unsigned int b){
+  70   1        rs=1;
+  71   1        ldata=b;
+  72   1        en=1;
+  73   1        delay(5);
+  74   1        en=0;
+  75   1        delay(5);
+  76   1      }
+  77          void lcd_str(unsigned char *str){
+  78   1        while(*str){
+  79   2          lcd_data(*str++);
+  80   2        }
+  81   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    249    ----
+   CONSTANT SIZE    =     10    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       6
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

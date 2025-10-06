@@ -1,0 +1,14 @@
+// 8051 as Receiver
+
+#include <reg51.h>
+int main(){
+	TMOD=0x20; //0010 0000
+	TH1=0xFD; //9600
+	SCON=0x50; // 0101 0000 SM0 SM1 SM2 RE | TB8 RB8 TI RI
+	TR1=1;
+	while(1){
+		while(RI==0);
+		P1=SBUF;
+		RI=0;
+	}
+}

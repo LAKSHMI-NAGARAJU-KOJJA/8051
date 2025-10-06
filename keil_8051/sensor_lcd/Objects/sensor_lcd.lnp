@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\main_sensor.obj" 
+TO ".\Objects\sensor_lcd" 
+PRINT(".\Listings\sensor_lcd.m51")

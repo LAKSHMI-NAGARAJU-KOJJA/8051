@@ -1,0 +1,11 @@
+".\Objects\STARTUP.obj",
+".\Objects\mode0_timer.obj",
+".\Objects\mode1.obj",
+".\Objects\mode2.obj",
+".\Objects\mode3.obj",
+".\Objects\counter_mode0.obj",
+".\Objects\counter_mode1.obj",
+".\Objects\custom_delay_timers.obj",
+".\Objects\counter_lcd_interfacing.obj" 
+TO ".\Objects\timers_counters_8051" 
+PRINT(".\Listings\timers_counters_8051.m51")

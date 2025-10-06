@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\main_serialcommunication_with_virtualTerminal.obj" 
+TO ".\Objects\Serialcommunication with virtual terminal" 
+PRINT(".\Listings\Serialcommunication with virtual terminal.m51")

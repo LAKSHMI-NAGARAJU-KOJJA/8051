@@ -1,0 +1,90 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    07/05/2025  09:41:18  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\USERS\K.L NAGARAJU\DOWNLOADS\C51\BIN\BL51.EXE .\Objects\aj_trail.obj TO .\Objects\aj_trail PRINT (.\Listings\aj_trail
+>> .m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\aj_trail.obj (AJ_TRAIL)
+  C:\USERS\K.L NAGARAJU\DOWNLOADS\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\aj_trail (AJ_TRAIL)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         _DATA_GROUP_
+            IDATA   000AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0020H     UNIT         ?PR?DELAY?AJ_TRAIL
+            CODE    0820H     000CH     UNIT         ?PR?MAIN?AJ_TRAIL
+            CODE    082CH     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\aj_trail (AJ_TRAIL)
+
+
+SEGMENT                          DATA_GROUP 
+  +--> CALLED SEGMENT          START    LENGTH
+----------------------------------------------
+?C_C51STARTUP                  -----    -----
+  +--> ?PR?MAIN?AJ_TRAIL
+
+?PR?MAIN?AJ_TRAIL              -----    -----
+  +--> ?PR?DELAY?AJ_TRAIL
+
+?PR?DELAY?AJ_TRAIL             0008H    0002H
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\aj_trail (AJ_TRAIL)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        AJ_TRAIL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:0800H         PUBLIC        delay
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  07/05/2025  09:41:18  PAGE 2
+
+
+  C:0820H         PUBLIC        main
+  -------         PROC          DELAY
+  -------         DO            
+  D:0008H         SYMBOL        x
+  -------         ENDDO         
+  C:0800H         LINE#         4
+  C:0800H         LINE#         5
+  C:0800H         LINE#         7
+  C:081FH         LINE#         8
+  -------         ENDPROC       DELAY
+  -------         PROC          MAIN
+  C:0820H         LINE#         10
+  C:0820H         LINE#         11
+  C:0820H         LINE#         12
+  C:0823H         LINE#         13
+  C:0826H         LINE#         14
+  C:0829H         LINE#         15
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        AJ_TRAIL
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 002CH BYTE ( 2%) *
+******************************************************************************
+
+Program Size: data=11.0 xdata=0 code=59
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

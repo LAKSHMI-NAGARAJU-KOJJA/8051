@@ -1,0 +1,72 @@
+//code to interface 8051,LCD,VIRTUAL TERMINAL to build a serial communication
+#include <reg51.h>
+void delay(unsigned int x);
+void lcd_cmd(unsigned char a);
+void lcd_data(unsigned char b);
+void lcd_init(void);
+void lcd_str(unsigned char *str);
+sbit rs=P2^0;
+sbit en=P2^1;
+sfr ldata=0x90;
+void main(){
+	unsigned char position=0;
+	lcd_init();
+	TMOD=0x20; //0010 0000 //timer 1 mode 2
+	TH1=0xFD;
+	SCON=0x50;
+	TR1=1;
+	while(1){
+		while(RI==0);
+		position += 1;
+		RI=0;
+		if(position==17){
+			lcd_cmd(0xc0);
+		}
+		else if(position>=33){
+		delay(20);
+		lcd_cmd(0x01);
+		lcd_cmd(0x80);
+		position=0;
+		}
+		lcd_data(SBUF);
+	}
+}
+void delay(unsigned int x){
+	unsigned int count;
+	for(count=0;count<x;count++){
+		TMOD |=0x01; //0000 0000 timer 0 mode 1
+		TH0=0xFC;
+		TL0=0x66;
+		TR0=1;
+		while(TF0==0);
+		TR0=0;
+		TF0=0;
+	}
+}
+void lcd_init(){
+	lcd_cmd(0x38);
+	lcd_cmd(0x0c);
+	lcd_cmd(0x01);
+	lcd_cmd(0x80);
+}
+void lcd_cmd(unsigned char a){
+	rs=0;
+	ldata=a;
+	en=1;
+	delay(20);
+	en=0;
+	delay(20);
+}
+void lcd_data(unsigned char b){
+	rs=1;
+	ldata=b;
+	en=1;
+	delay(20);
+	en=0;
+	delay(20);
+}
+void lcd_str(unsigned char *str){
+	while(*str){
+		lcd_data(*str++);
+	}
+}
